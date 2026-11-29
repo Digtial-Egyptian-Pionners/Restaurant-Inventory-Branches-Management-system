@@ -20,7 +20,8 @@ jobs:
     steps:
       - name: Mint short-lived GitHub App token (when configured)
         id: app_token
-        if: ${{ vars.DEVOPS_DISPATCH_APP_ID != '' && secrets.DEVOPS_DISPATCH_APP_PRIVATE_KEY != '' }}
+        if: ${{ vars.DEVOPS_DISPATCH_APP_ID != '' }}
+        continue-on-error: true
         uses: actions/create-github-app-token@v1
         with:
           app-id: ${{ vars.DEVOPS_DISPATCH_APP_ID }}
